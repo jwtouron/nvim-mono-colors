@@ -1,48 +1,31 @@
+-- A single greyscale ramp, named by role. Contrast ratios are against `bg`.
 local colors = {
-	-- Text colors
-	text_primary = "#FFFFFF",
-	text_secondary = "#E0E0E0",
-	text_highlight = "#B0B0B0",
-	text_cursor = "#FFFFFF",
-	text_cursor_highlight = "#D0D0D0",
+	-- Surfaces, from furthest back to closest
+	bg = "#000000",
+	bg_float = "#121212", -- popups, statusline
+	bg_line = "#181818", -- cursorline, folds
+	bg_raised = "#262626", -- references, snippet stops
+	bg_visual = "#404040", -- selections
 
-	-- Background colors
-	background_primary = "#000000",
-	background_secondary = "#202020",
+	-- Diff lines, quietest to loudest (changed text uses bg_search)
+	diff_delete = "#121212",
+	diff_change = "#1E1E1E",
+	diff_add = "#2E2E2E",
 
-	-- UI container colors
-	ui_container_primary = "#404040",
-	ui_container_secondary = "#505050",
-	ui_border = "#A0A0A0",
-	ui_selection = "#707070",
-	ui_separator = "#909090",
+	bg_search = "#505050", -- matches, changed text
 
-	-- Message colors
-	messages_error = "#FFFFFF",
-	messages_warning = "#D0D0D0",
-	messages_info = "#B0B0B0",
-	messages_success = "#909090",
+	-- Lines and furniture that should recede
+	border = "#444444",
+	guide = "#303030", -- indent guides, whitespace, end of buffer
+	line_nr = "#5E5E5E",
 
-	-- Diagnostics colors
-	diagnostics_text = "#A0A0A0",
-
-	-- Syntax colors
-	syntax_literal_string = "#F0F0F0",
-	syntax_literal_number = "#E0E0E0",
-	syntax_literal_boolean = "#C0C0C0",
-
-	syntax_type_type = "#B0B0B0",
-	syntax_type_class = "#A0A0A0",
-	syntax_type_struct = "#909090",
-
-	syntax_keyword = "#808080",
-	syntax_operator = "#707070",
-	syntax_identifier = "#FFFFFF",
-
-	-- Error colors
-	error_critical = "#FFFFFF",
-	error_warning = "#B0B0B0",
-	error_info = "#909090",
+	-- Text, from quietest to loudest
+	fg_faint = "#7C7C7C", -- inlay hints, ghost text (5:1)
+	fg_muted = "#909090", -- comments, deleted lines (6.6:1)
+	fg_dim = "#A0A0A0", -- punctuation, operators (8:1)
+	fg_soft = "#B4B4B4", -- strings, types, properties (10.1:1)
+	fg = "#D4D4D4", -- body text (14.2:1)
+	fg_bright = "#FFFFFF", -- keywords, functions, errors (21:1)
 }
 
 return colors

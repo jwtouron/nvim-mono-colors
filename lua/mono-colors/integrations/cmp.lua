@@ -2,42 +2,26 @@ local colors = require("mono-colors.colors")
 
 local M = {}
 
+-- nvim-cmp and blink.cmp. Per-kind groups fall back to the generic kind group.
 function M.highlights()
 	return {
-		CmpItemAbbr = { fg = colors.text_primary },
-		CmpItemAbbrDeprecated = { fg = colors.text_primary, strikethrough = true },
-		CmpItemKind = { fg = colors.text_primary },
-		CmpItemMenu = { fg = colors.text_primary },
-		CmpItemAbbrMatch = { fg = colors.text_primary, bold = true },
-		CmpItemAbbrMatchFuzzy = { fg = colors.text_primary, bold = true },
+		CmpItemAbbr = { fg = colors.fg },
+		CmpItemAbbrDeprecated = { fg = colors.fg_muted, strikethrough = true },
+		CmpItemAbbrMatch = { fg = colors.fg_bright, bold = true },
+		CmpItemAbbrMatchFuzzy = { link = "CmpItemAbbrMatch" },
+		CmpItemKind = { fg = colors.fg_dim },
+		-- Set here because cmp derives a wrong colour for it without termguicolors
+		CmpItemKindIcon = { link = "CmpItemKind" },
+		CmpItemMenu = { fg = colors.fg_muted, italic = true },
 
-		-- kind support
-		CmpItemKindSnippet = { fg = colors.text_primary },
-		CmpItemKindKeyword = { fg = colors.text_primary },
-		CmpItemKindText = { fg = colors.text_primary },
-		CmpItemKindMethod = { fg = colors.text_primary },
-		CmpItemKindConstructor = { fg = colors.text_primary },
-		CmpItemKindFunction = { fg = colors.text_primary },
-		CmpItemKindFolder = { fg = colors.text_primary },
-		CmpItemKindModule = { fg = colors.text_primary },
-		CmpItemKindConstant = { fg = colors.text_primary },
-		CmpItemKindField = { fg = colors.text_primary },
-		CmpItemKindProperty = { fg = colors.text_primary },
-		CmpItemKindEnum = { fg = colors.text_primary },
-		CmpItemKindUnit = { fg = colors.text_primary },
-		CmpItemKindClass = { fg = colors.text_primary },
-		CmpItemKindVariable = { fg = colors.text_primary },
-		CmpItemKindFile = { fg = colors.text_primaryLight },
-		CmpItemKindInterface = { fg = colors.text_primary },
-		CmpItemKindColor = { fg = colors.text_primary },
-		CmpItemKindReference = { fg = colors.text_primary },
-		CmpItemKindEnumMember = { fg = colors.text_primary },
-		CmpItemKindStruct = { fg = colors.text_primary },
-		CmpItemKindValue = { fg = colors.text_primary },
-		CmpItemKindEvent = { fg = colors.text_primary },
-		CmpItemKindOperator = { fg = colors.text_primary },
-		CmpItemKindTypeParameter = { fg = colors.text_primary },
-		CmpItemKindCopilot = { fg = colors.text_primaryLight },
+		BlinkCmpLabel = { link = "CmpItemAbbr" },
+		BlinkCmpLabelDeprecated = { link = "CmpItemAbbrDeprecated" },
+		BlinkCmpLabelMatch = { link = "CmpItemAbbrMatch" },
+		BlinkCmpLabelDetail = { link = "CmpItemMenu" },
+		BlinkCmpLabelDescription = { link = "CmpItemMenu" },
+		BlinkCmpKind = { link = "CmpItemKind" },
+		BlinkCmpSource = { link = "CmpItemMenu" },
+		BlinkCmpGhostText = { fg = colors.fg_faint },
 	}
 end
 

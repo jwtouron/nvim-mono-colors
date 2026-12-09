@@ -1,13 +1,15 @@
 local config = {
 	defaults = {
+		-- Let the terminal background show through
+		transparent = false,
 		italics = {
 			comments = true,
-			keywords = true,
-			functions = true,
+			keywords = false,
+			functions = false,
 			strings = true,
 			variables = true,
-			bufferline = false,
 		},
+		-- Highlight groups to adjust, or a function returning them
 		overrides = {},
 	},
 }
