@@ -1,33 +1,27 @@
-local colors = require("mono-colors.colors")
-
-local M = {}
-
 -- Only groups whose defaults read wrong without hue; the rest link well already.
-function M.highlights()
+return function(p)
 	return {
-		MiniClueNextKey = { fg = colors.fg_bright, bold = true },
-		MiniClueNextKeyWithPostkeys = { fg = colors.fg_bright, bold = true, underline = true },
-		MiniClueDescGroup = { fg = colors.fg, italic = true },
-		MiniClueDescSingle = { fg = colors.fg_soft },
-		MiniClueSeparator = { fg = colors.border },
+		MiniClueNextKey = { fg = p.strong, bold = true },
+		MiniClueNextKeyWithPostkeys = { fg = p.strong, bold = true, underline = true },
+		MiniClueDescGroup = { fg = p.body, italic = true },
+		MiniClueDescSingle = { fg = p.support },
+		MiniClueSeparator = { fg = p.border },
 
-		MiniPickMatchRanges = { fg = colors.fg_bright, bold = true, underline = true },
+		MiniPickMatchRanges = { fg = p.strong, bold = true, underline = true },
 		MiniPickMatchCurrent = { link = "PmenuSel" },
-		MiniPickPrompt = { fg = colors.fg_bright },
-		MiniPickPromptPrefix = { fg = colors.fg_bright, bold = true },
+		MiniPickPrompt = { fg = p.strong },
+		MiniPickPromptPrefix = { fg = p.strong, bold = true },
 
 		MiniJump = { link = "Search" },
-		MiniIndentscopeSymbol = { fg = colors.border },
-		MiniTrailspace = { bg = colors.bg_visual },
+		MiniIndentscopeSymbol = { fg = p.border },
+		MiniTrailspace = { bg = p.select },
 
 		-- Same brightness order as the lualine theme
-		MiniStatuslineModeNormal = { fg = colors.bg, bg = colors.fg_soft, bold = true },
-		MiniStatuslineModeInsert = { fg = colors.bg, bg = colors.fg_bright, bold = true },
-		MiniStatuslineModeVisual = { fg = colors.fg_bright, bg = colors.bg_search, bold = true },
-		MiniStatuslineModeReplace = { fg = colors.bg, bg = colors.fg_muted, bold = true },
-		MiniStatuslineModeCommand = { fg = colors.bg, bg = colors.fg, bold = true },
+		MiniStatuslineModeNormal = { fg = p.bg, bg = p.support, bold = true },
+		MiniStatuslineModeInsert = { fg = p.bg, bg = p.strong, bold = true },
+		MiniStatuslineModeVisual = { fg = p.strong, bg = p.match, bold = true },
+		MiniStatuslineModeReplace = { fg = p.bg, bg = p.quiet, bold = true },
+		MiniStatuslineModeCommand = { fg = p.bg, bg = p.body, bold = true },
 		MiniStatuslineModeOther = { link = "MiniStatuslineModeCommand" },
 	}
 end
-
-return M

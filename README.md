@@ -1,9 +1,35 @@
 # mono-colors
 
-A strictly greyscale Neovim theme on pure black. With no hue, meaning comes from
-brightness, bold and italic.
+A one-colour Neovim theme on pure black. Every tone follows a rule and has one job.
 
 ![Preview](assets/preview.png)
+
+## How it works
+
+Each signal means one thing:
+
+| Signal | Meaning |
+|---|---|
+| Brightness | How much it matters |
+| Bold | Structure: keywords, and where something is defined |
+| Italic | Words and names: comments, strings, variables |
+
+Text has five levels, evenly spaced in perceived brightness:
+
+| Level | Contrast | Used for |
+|---|---|---|
+| `strong` | 21:1 | What you look for: functions, headings, errors |
+| `body` | 15:1 | What you read: variables, values, keywords |
+| `support` | 10.5:1 | What describes something else: types, properties, strings |
+| `quiet` | 7:1 | What you skip while scanning: comments, punctuation |
+| `faint` | 4.5:1 | What you look up when needed: line numbers, inlay hints |
+
+The scale and the reason for each tone are in `lua/mono-colors/palette.lua`. To check
+the contrast rules for every tint after changing it:
+
+```sh
+nvim --clean -l scripts/check.lua
+```
 
 ## Requirements
 
@@ -38,7 +64,9 @@ Call `setup` before setting the colorscheme. These are the defaults:
 ```lua
 require("mono-colors").setup({
   transparent = false,
-  italics = {
+  tint = false,    -- "amber", "green", "ice", "rose", "violet", or a hue from 0 to 360
+  signals = false, -- colour diffs and diagnostics
+  italics = {      -- or true / false for all of them
     comments = true,
     keywords = false,
     functions = false,
@@ -49,17 +77,26 @@ require("mono-colors").setup({
 })
 ```
 
-`overrides` is a table of highlight groups, or a function returning one. Values are
-added to the group's existing style. Use `link` to replace a group, or `{}` to clear it:
+`tint` gives the whole theme one hue. Contrast stays the same:
+
+![Tints](assets/tints.png)
+
+`signals` adds colour only where brightness explains poorly: added, changed and removed
+lines, and diagnostics. With both on, backgrounds stay grey so that a coloured line always
+means something.
+
+`overrides` is a table of highlight groups, or a function that takes the palette and
+returns one. Values are added to the group's existing style. Use `link` to replace a group, or `{}` to clear it:
 
 ```lua
-overrides = {
-  String = { italic = false },
-  Todo = { link = "Comment" },
-}
+overrides = function(palette)
+  return {
+    String = { italic = false },
+    Comment = { fg = palette.faint },
+    Todo = { link = "Comment" },
+  }
+end
 ```
-
-The greys live in `lua/mono-colors/colors.lua`.
 
 ## Plugins
 

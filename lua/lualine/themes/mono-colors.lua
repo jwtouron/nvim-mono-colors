@@ -1,27 +1,22 @@
-local colors = require("mono-colors.colors")
-local config = require("mono-colors.config")
-
-local bar = config.transparent and "NONE" or colors.bg_float
+local p = require("mono-colors.palette").get()
 
 -- Modes differ by how bright the mode block is.
 local function mode(bg, fg)
 	return {
 		a = { bg = bg, fg = fg, gui = "bold" },
-		b = { bg = colors.bg_raised, fg = colors.fg },
-		c = { bg = bar, fg = colors.fg_dim },
+		b = { bg = p.mark, fg = p.body },
+		c = { bg = p.bar, fg = p.quiet },
 	}
 end
 
+local inactive = { bg = p.bar, fg = p.quiet }
+
 return {
-	normal = mode(colors.fg_soft, colors.bg),
-	insert = mode(colors.fg_bright, colors.bg),
-	visual = mode(colors.bg_search, colors.fg_bright),
-	replace = mode(colors.fg_muted, colors.bg),
-	command = mode(colors.fg, colors.bg),
-	terminal = mode(colors.fg, colors.bg),
-	inactive = {
-		a = { bg = bar, fg = colors.fg_muted },
-		b = { bg = bar, fg = colors.fg_muted },
-		c = { bg = bar, fg = colors.fg_muted },
-	},
+	normal = mode(p.support, p.bg),
+	insert = mode(p.strong, p.bg),
+	visual = mode(p.match, p.strong),
+	replace = mode(p.quiet, p.bg),
+	command = mode(p.body, p.bg),
+	terminal = mode(p.body, p.bg),
+	inactive = { a = inactive, b = inactive, c = inactive },
 }

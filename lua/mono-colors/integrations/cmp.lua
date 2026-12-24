@@ -1,18 +1,14 @@
-local colors = require("mono-colors.colors")
-
-local M = {}
-
 -- nvim-cmp and blink.cmp. Per-kind groups fall back to the generic kind group.
-function M.highlights()
+return function(p)
 	return {
-		CmpItemAbbr = { fg = colors.fg },
-		CmpItemAbbrDeprecated = { fg = colors.fg_muted, strikethrough = true },
-		CmpItemAbbrMatch = { fg = colors.fg_bright, bold = true },
+		CmpItemAbbr = { fg = p.body },
+		CmpItemAbbrDeprecated = { fg = p.quiet, strikethrough = true },
+		CmpItemAbbrMatch = { fg = p.strong, bold = true },
 		CmpItemAbbrMatchFuzzy = { link = "CmpItemAbbrMatch" },
-		CmpItemKind = { fg = colors.fg_dim },
+		CmpItemKind = { fg = p.support },
 		-- Set here because cmp derives a wrong colour for it without termguicolors
 		CmpItemKindIcon = { link = "CmpItemKind" },
-		CmpItemMenu = { fg = colors.fg_muted, italic = true },
+		CmpItemMenu = { fg = p.support, italic = true },
 
 		BlinkCmpLabel = { link = "CmpItemAbbr" },
 		BlinkCmpLabelDeprecated = { link = "CmpItemAbbrDeprecated" },
@@ -21,8 +17,6 @@ function M.highlights()
 		BlinkCmpLabelDescription = { link = "CmpItemMenu" },
 		BlinkCmpKind = { link = "CmpItemKind" },
 		BlinkCmpSource = { link = "CmpItemMenu" },
-		BlinkCmpGhostText = { fg = colors.fg_faint },
+		BlinkCmpGhostText = { fg = p.faint },
 	}
 end
-
-return M

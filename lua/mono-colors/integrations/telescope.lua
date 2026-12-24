@@ -1,18 +1,12 @@
-local colors = require("mono-colors.colors")
-
-local M = {}
-
-function M.highlights()
+return function(p)
 	return {
 		TelescopeNormal = { link = "NormalFloat" },
 		TelescopeBorder = { link = "FloatBorder" },
 		TelescopeTitle = { link = "FloatTitle" },
-		TelescopePromptPrefix = { fg = colors.fg_bright, bold = true },
-		TelescopePromptCounter = { fg = colors.fg_muted },
-		TelescopeMatching = { fg = colors.fg_bright, bold = true, underline = true },
+		TelescopePromptPrefix = { fg = p.strong, bold = true },
+		TelescopePromptCounter = { fg = p.quiet },
+		TelescopeMatching = { fg = p.strong, bold = true, underline = true },
 		TelescopeSelection = { link = "PmenuSel" },
 		TelescopeSelectionCaret = { link = "PmenuSel" },
 	}
 end
-
-return M
