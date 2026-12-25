@@ -52,6 +52,6 @@ return function(p, config)
 		Italic = { italic = true },
 		Ignore = { fg = p.guide },
 		Error = { link = "ErrorMsg" },
-		Todo = { fg = p.bg, bg = p.support, bold = true },
+		Todo = style(p.bg, { bg = p.support, bold = true }),
 	}
 end

@@ -24,6 +24,9 @@ Text has five levels, evenly spaced in perceived brightness:
 | `quiet` | 7:1 | What you skip while scanning: comments, punctuation |
 | `faint` | 4.5:1 | What you look up when needed: line numbers, inlay hints |
 
+Type and constructor definitions get their bold from small Treesitter queries in
+`after/queries` (C#, JavaScript, Python, Rust and TypeScript).
+
 The scale and the reason for each tone are in `lua/mono-colors/palette.lua`. To check
 the contrast rules for every tint after changing it:
 

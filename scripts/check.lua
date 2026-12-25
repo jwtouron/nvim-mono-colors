@@ -18,6 +18,17 @@ local function at_least(p, fg, bg, minimum, label)
 	check(ratio >= minimum - 0.01, ("%s: %s on %s is %.2f, needs %.1f"):format(label, fg, bg, ratio, minimum))
 end
 
+-- Linking to a missing group creates it empty, so existence says nothing
+local function defined(name)
+	while name do
+		if next(vim.api.nvim_get_hl(0, { name = name })) then
+			return true
+		end
+		name = name:sub(1, 1) == "@" and name:match("^(.+)%.[^.]+$") or nil
+	end
+	return false
+end
+
 local tints = { false }
 for hue = 0, 345, 15 do
 	tints[#tints + 1] = hue
@@ -38,6 +49,7 @@ for _, tint in ipairs(tints) do
 		at_least(p, "faint", "bg", 4.5, label)
 		at_least(p, "quiet", "bg", 7, label)
 		at_least(p, "border", "bg", 3, label)
+		at_least(p, "border", "panel", 3, label)
 		at_least(p, "body", "select", 4.5, label)
 		at_least(p, "support", "select", 4.5, label)
 		check(not signals or p.diff_change ~= p.line and color.contrast(p.line, "#1D1D1D") < 1.01, label .. ": layers must stay grey")
@@ -49,7 +61,15 @@ for _, tint in ipairs(tints) do
 		end
 
 		for name, group in pairs(vim.api.nvim_get_hl(0, {})) do
-			check(not group.link or vim.fn.hlexists(group.link) == 1, label .. ": " .. name .. " links to nothing")
+			check(not group.link or defined(group.link), label .. ": " .. name .. " links to nothing")
+		end
+
+		-- 256 colours: layers that can meet must stay apart
+		local seen = {}
+		for _, name in ipairs({ "Normal", "CursorLine", "DiffAdd", "DiffText", "Visual" }) do
+			local bg = vim.api.nvim_get_hl(0, { name = name, link = false }).ctermbg
+			check(not seen[bg], ("%s: %s and %s are both %s in 256 colours"):format(label, name, seen[bg], bg))
+			seen[bg] = name
 		end
 	end
 end
@@ -67,6 +87,43 @@ check(style_of({ overrides = { DiagnosticSignWarn = { bold = true } } }, "Diagno
 check(style_of({ overrides = { Normal = { fg = "#FF0000" } } }, "Normal").ctermfg == 196, "custom colours get a 256-colour fallback")
 check(not style_of({ italics = false }, "Comment").italic, "italics = false turns all italics off")
 check(style_of({ italics = true }, "Keyword").italic, "italics = true turns all italics on")
+
+local transparent = style_of({ transparent = true }, "StatusLine")
+check(not transparent.bg and not style_of({ transparent = true }, "Normal").bg, "transparent = true leaves no background")
+
+-- Mistakes are reported, and leave the current theme alone
+for _, options in ipairs({ { italic = false }, { italics = { coments = true } }, { italics = "yes" }, { signals = 1 }, { overrides = 1 } }) do
+	check(not pcall(theme.setup, options), "setup accepts " .. vim.inspect(options))
+end
+for name, options in pairs({
+	["an unknown tint"] = { tint = "mauve" },
+	["a bad colour"] = { overrides = { String = { fg = "nope" } } },
+	["a bad attribute"] = { overrides = { String = { itallic = true } } },
+	["a value that is no table"] = { overrides = { String = false } },
+	["an unknown tone"] = { overrides = function(p) return { String = { fg = p.typo } } end },
+}) do
+	vim.cmd.colorscheme("habamax")
+	theme.setup(options)
+	check(not pcall(vim.cmd.colorscheme, "mono-colors"), "no error for " .. name)
+	check(vim.g.colors_name == "habamax", name .. " leaves a half-loaded theme")
+end
+
+-- Queries must fit the installed parsers, or they break highlighting for the language
+vim.opt.rtp:append(vim.fn.getcwd() .. "/after")
+vim.opt.rtp:append(vim.fn.stdpath("data") .. "/site")
+local skipped = {}
+for language in vim.fs.dir("after/queries") do
+	if vim.treesitter.language.add(language) then
+		local file = ("after/queries/%s/highlights.scm"):format(language)
+		local ok, message = pcall(vim.treesitter.query.parse, language, table.concat(vim.fn.readfile(file), "\n"))
+		check(ok, ("%s: %s"):format(file, message))
+	else
+		skipped[#skipped + 1] = language
+	end
+end
+if #skipped > 0 then
+	print("Queries not checked, parser missing: " .. table.concat(skipped, ", "))
+end
 
 print(failures == 0 and "All checks passed" or failures .. " checks failed")
 os.exit(failures == 0 and 0 or 1)

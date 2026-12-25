@@ -32,15 +32,28 @@ local function resolve(groups, name)
 	return {}
 end
 
--- Overrides add to a group's style. Use `{}` to clear one or `link` to replace it.
-local function apply_overrides(groups, p)
+-- Read and try out the overrides in a namespace that is never shown, so that a mistake
+-- is reported by name before anything changes.
+local function get_overrides(p)
 	local overrides = config.overrides
 	if type(overrides) == "function" then
-		overrides = overrides(p)
+		overrides = overrides(p) or {}
 	end
 
+	local ns = vim.api.nvim_create_namespace("mono-colors.check")
+	for name, value in pairs(overrides) do
+		local ok, message = pcall(vim.api.nvim_set_hl, ns, name, value)
+		if not ok then
+			error(("mono-colors: bad override for %s: %s"):format(name, message), 0)
+		end
+	end
+	return overrides
+end
+
+-- Overrides add to a group's style. Use `{}` to clear one or `link` to replace it.
+local function apply_overrides(groups, overrides)
 	local result = vim.tbl_extend("force", {}, groups)
-	for name, value in pairs(overrides or {}) do
+	for name, value in pairs(overrides) do
 		if value.link or next(value) == nil then
 			result[name] = value
 		else
@@ -50,17 +63,38 @@ local function apply_overrides(groups, p)
 	return result
 end
 
-local function set_groups(p)
+local function set_groups(p, overrides)
 	local groups = {}
 	for _, name in ipairs(modules) do
 		groups = vim.tbl_extend("error", groups, require("mono-colors." .. name)(p, config))
 	end
 
 	local cterm = vim.defaulttable(color.to_cterm)
+	-- 256 colours have too few dark hues to tell layers apart, but plenty of greys
+	for _, name in ipairs(palette.layers) do
+		cterm[p[name]] = color.to_cterm(color.grey(p[name]))
+	end
 
-	for group, style in pairs(apply_overrides(groups, p)) do
+	for group, style in pairs(apply_overrides(groups, overrides)) do
 		local fallback = { ctermfg = style.fg and cterm[style.fg], ctermbg = style.bg and cterm[style.bg] }
 		vim.api.nvim_set_hl(0, group, vim.tbl_extend("keep", style, fallback))
+	end
+end
+
+-- A misspelt option would otherwise do nothing, without a word
+local function validate(values, defaults, prefix)
+	for name, value in pairs(values) do
+		local default = defaults[name]
+		if default == nil then
+			local names = vim.tbl_keys(defaults)
+			table.sort(names)
+			error(("mono-colors: unknown option %s%s, use one of: %s"):format(prefix, name, table.concat(names, ", ")), 0)
+		end
+		-- palette.lua checks the value of tint
+		local ok = type(value) == type(default) or name == "tint" or (name == "overrides" and type(value) == "function")
+		if not ok then
+			error(("mono-colors: %s%s must be a %s, not %s"):format(prefix, name, type(default), vim.inspect(value)), 0)
+		end
 	end
 end
 
@@ -72,6 +106,8 @@ function theme.setup(values)
 			return enabled
 		end, config.defaults.italics)
 	end
+	validate(values, config.defaults, "")
+	validate(values.italics or {}, config.defaults.italics, "italics.")
 	setmetatable(config, { __index = vim.tbl_deep_extend("force", config.defaults, values) })
 end
 
@@ -83,6 +119,7 @@ function theme.colorscheme()
 
 	-- Built first, so that a bad option leaves the current theme in place
 	local p = palette.get()
+	local overrides = get_overrides(p)
 
 	vim.cmd("highlight clear")
 	if vim.fn.exists("syntax_on") == 1 then
@@ -92,8 +129,12 @@ function theme.colorscheme()
 	vim.o.background = "dark"
 	vim.g.VM_theme_set_by_colorscheme = true
 	vim.g.colors_name = "mono-colors"
+	-- :terminal keeps the terminal's own colours, not those of the previous theme
+	for i = 0, 15 do
+		vim.g["terminal_color_" .. i] = nil
+	end
 
-	set_groups(p)
+	set_groups(p, overrides)
 end
 
 return theme

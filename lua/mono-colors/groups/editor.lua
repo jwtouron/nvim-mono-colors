@@ -68,7 +68,8 @@ return function(p)
 		SnippetTabstop = { bg = p.mark },
 		SnippetTabstopActive = { fg = p.body, bg = p.select, underline = true },
 
-		StatusLine = { fg = p.body, bg = p.bar },
+		-- Raised, because every split has a cursorline and only one has the cursor
+		StatusLine = { fg = p.strong, bg = p.bar_active, bold = true },
 		StatusLineNC = { fg = p.quiet, bg = p.bar },
 		-- Hostname over SSH: loud, so you notice you are not on your own machine
 		StatusLineRemote = { fg = p.bg, bg = p.support, bold = true },
@@ -83,17 +84,19 @@ return function(p)
 		StdoutMsg = { fg = p.support },
 		StderrMsg = { fg = p.body },
 		ModeMsg = { fg = p.body, bold = true },
-		MoreMsg = { fg = p.support },
+		-- Also asks the questions, like "Save changes?"
+		MoreMsg = { fg = p.body, bold = true },
 		Question = { fg = p.strong },
 		-- Reversed, because nothing in code is
 		ErrorMsg = { fg = p.bg, bg = p.error, bold = true },
-		WarningMsg = { fg = p.warn },
+		WarningMsg = { fg = p.warn, bold = true },
 		OkMsg = { fg = p.ok },
-		Directory = { fg = p.strong },
+		Directory = { fg = p.strong, bold = true },
 		Title = { fg = p.strong, bold = true },
 
-		SpellBad = { undercurl = true, sp = p.strong },
-		SpellCap = { undercurl = true, sp = p.support },
+		-- Below an error, which has the same curl in `strong`
+		SpellBad = { undercurl = true, sp = p.support },
+		SpellCap = { undercurl = true, sp = p.quiet },
 		SpellLocal = { undercurl = true, sp = p.quiet },
 		SpellRare = { undercurl = true, sp = p.quiet },
 
@@ -106,6 +109,12 @@ return function(p)
 		Added = { fg = p.added },
 		Changed = { fg = p.changed },
 		Removed = { fg = p.removed },
+
+		-- Patches: the same backgrounds as diff mode
+		diffAdded = { fg = p.added, bg = p.diff_add },
+		diffRemoved = { fg = p.removed, bg = p.diff_delete },
+		diffFile = { link = "Title" },
+		diffIndexLine = { fg = p.quiet },
 
 		-- :Termdebug
 		debugPC = { fg = p.body, bg = p.select },

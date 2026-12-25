@@ -27,8 +27,11 @@ M.tones = {
 
 	-- Lines, not text
 	guide = 0.30, -- barely there: indent guides, whitespace
-	border = 0.465, -- 3:1, the WCAG minimum for interface edges
+	border = 0.495, -- 3:1 on `panel`, the WCAG minimum for interface edges
 }
+
+-- Everything that is only ever a background
+M.layers = { "panel", "line", "mark", "select", "match", "diff_delete", "diff_change", "diff_add", "diff_text" }
 
 -- Meanings that brightness alone tells poorly. Grey unless `signals` is on, then
 -- coloured at the tone given here.
@@ -82,7 +85,14 @@ function M.get()
 	-- Backgrounds that disappear in transparent mode
 	palette.base = config.transparent and "NONE" or palette.bg
 	palette.bar = config.transparent and "NONE" or palette.panel
-	return palette
+	palette.bar_active = config.transparent and "NONE" or palette.mark
+
+	-- A misspelt name in `overrides` would otherwise clear the group without a word
+	return setmetatable(palette, {
+		__index = function(_, name)
+			error(("mono-colors: the palette has no tone named %s"):format(vim.inspect(name)), 0)
+		end,
+	})
 end
 
 return M

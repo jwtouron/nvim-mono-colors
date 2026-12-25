@@ -65,6 +65,11 @@ function M.tone(lightness, chroma, hue)
 	return oklch(high, chroma, hue)
 end
 
+-- The grey with the same luminance
+function M.grey(hex)
+	return oklch(M.luminance(hex) ^ (1 / 3), 0, 0)
+end
+
 -- Nearest 256-colour palette entry, for terminals without truecolor.
 function M.to_cterm(hex)
 	if type(hex) ~= "string" or not hex:match("^#%x%x%x%x%x%x$") then

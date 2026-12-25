@@ -22,7 +22,7 @@ return function(p, config)
 		["@constant.builtin"] = { link = "Constant" },
 
 		["@variable"] = { fg = p.body, italic = italics.variables },
-		["@variable.builtin"] = { fg = p.quiet, italic = italics.variables },
+		["@variable.builtin"] = { fg = p.quiet, nocombine = true }, -- this, self: not italic, or they look like comments
 		["@variable.parameter"] = { link = "@variable" },
 		["@variable.parameter.builtin"] = { link = "@variable.builtin" },
 		["@variable.member"] = { link = "Property" },
@@ -71,7 +71,7 @@ return function(p, config)
 		["@markup.italic"] = { italic = true },
 		["@markup.strikethrough"] = { strikethrough = true },
 		["@markup.underline"] = { underline = true },
-		["@markup.quote"] = { link = "Comment" },
+		["@markup.quote"] = { fg = p.support, italic = true },
 		["@markup.raw"] = { fg = p.support },
 		["@markup.link"] = { fg = p.support },
 		["@markup.link.label"] = { fg = p.strong },
@@ -80,8 +80,20 @@ return function(p, config)
 		["@markup.list.checked"] = { fg = p.quiet },
 		["@markup.list.unchecked"] = { fg = p.strong },
 
-		["@diff.plus"] = { link = "Added" },
-		["@diff.minus"] = { link = "Removed" },
+		["@diff.plus"] = { link = "diffAdded" },
+		["@diff.minus"] = { link = "diffRemoved" },
 		["@diff.delta"] = { link = "Changed" },
+
+		-- Languages whose captures mean something else than usual
+		["@function.css"] = { link = "Function" }, -- var() and url() are calls
+		["@variable.builtin.bash"] = { link = "@variable" }, -- PATH, HOME
+		-- Keys are what you read in data files, not a description of something else
+		["@property.json"] = { link = "Constant" },
+		["@property.yaml"] = { link = "Constant" },
+		-- In patches the file name matters, not the header around it
+		["@keyword.diff"] = { fg = p.quiet },
+		["@string.special.path.diff"] = { link = "Title" },
+		["@label.vimdoc"] = { link = "Definition" }, -- help tags
+		["@markup.link.vimdoc"] = { fg = p.support, underline = true },
 	}
 end
