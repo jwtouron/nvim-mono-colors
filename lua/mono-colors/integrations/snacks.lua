@@ -12,6 +12,20 @@ return function(p)
 		SnacksDiffContext = { link = "NormalFloat" },
 		SnacksDiffContextLineNr = { link = "LineNr" },
 
+		-- Lines and line numbers on a panel, where `faint` is too dim
+		SnacksPickerTree = { fg = p.border },
+		SnacksPickerCol = { fg = p.quiet },
+
+		-- The GitHub views hard-code GitHub's colours
+		SnacksGhGreen = { fg = p.added },
+		SnacksGhRed = { fg = p.removed },
+		SnacksGhPurple = { fg = p.support },
+		SnacksGhGray = { fg = p.quiet },
+
+		-- The signs have backgrounds, which an icon should not
+		SnacksNotifierIconError = { fg = p.error },
+		SnacksNotifierIconWarn = { fg = p.warn },
+
 		-- noice borrows the sign, which has a background, for a border
 		NoiceCmdlinePopupBorderSearch = { fg = p.warn },
 		NoiceCmdlineIconSearch = { fg = p.warn },

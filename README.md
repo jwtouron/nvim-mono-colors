@@ -13,6 +13,34 @@ Colour for diffs and diagnostics if you need it (`signals`):
 
 ![Grey and signal colours compared](assets/preview.png)
 
+## Requirements
+
+Neovim 0.8 or newer. Truecolor is recommended; 256-colour terminals get the nearest palette colours.
+
+## Installation
+
+With the built-in plugin manager (Neovim 0.12 or newer):
+
+```lua
+vim.pack.add({ "https://github.com/tnowad/nvim-mono-colors" })
+vim.cmd.colorscheme("mono-colors")
+```
+
+With lazy.nvim:
+
+```lua
+{
+  "tnowad/nvim-mono-colors",
+  lazy = false,
+  priority = 1000,
+  opts = {},
+  config = function(_, opts)
+    require("mono-colors").setup(opts)
+    vim.cmd.colorscheme("mono-colors")
+  end,
+}
+```
+
 ## How it works
 
 Each signal means one thing:
@@ -41,34 +69,6 @@ the contrast rules for every tint after changing it (Neovim 0.9 or newer):
 
 ```sh
 nvim --clean -l scripts/check.lua
-```
-
-## Requirements
-
-Neovim 0.8 or newer. Truecolor is recommended; 256-colour terminals get the nearest palette colours.
-
-## Installation
-
-With the built-in plugin manager (Neovim 0.12 or newer):
-
-```lua
-vim.pack.add({ "https://github.com/tnowad/nvim-mono-colors" })
-vim.cmd.colorscheme("mono-colors")
-```
-
-With lazy.nvim:
-
-```lua
-{
-  "tnowad/nvim-mono-colors",
-  lazy = false,
-  priority = 1000,
-  opts = {},
-  config = function(_, opts)
-    require("mono-colors").setup(opts)
-    vim.cmd.colorscheme("mono-colors")
-  end,
-}
 ```
 
 ## Configuration
@@ -114,6 +114,15 @@ end
 
 Includes styles for nvim-cmp, blink.cmp, gitsigns, mini.nvim, snacks.nvim, Telescope and lualine
 (`theme = "mono-colors"`). Plugins that link to the standard groups work without extra setup.
+
+```lua
+require("lualine").setup({ options = { theme = "mono-colors" } })
+```
+
+## Screenshots
+
+`python scripts/screenshots.py` rebuilds the images in `assets/` after a palette change. It
+needs Neovim 0.13, tmux, Pillow and JetBrains Mono Nerd Font.
 
 ## Credits
 
