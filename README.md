@@ -37,7 +37,7 @@ Type and constructor definitions get their bold from small Treesitter queries in
 `after/queries` (C#, JavaScript, Python, Rust and TypeScript).
 
 The scale and the reason for each tone are in `lua/mono-colors/palette.lua`. To check
-the contrast rules for every tint after changing it:
+the contrast rules for every tint after changing it (Neovim 0.9 or newer):
 
 ```sh
 nvim --clean -l scripts/check.lua
@@ -45,7 +45,7 @@ nvim --clean -l scripts/check.lua
 
 ## Requirements
 
-Neovim 0.11 or newer. Truecolor is recommended; 256-colour terminals get the nearest greys.
+Neovim 0.8 or newer. Truecolor is recommended; 256-colour terminals get the nearest palette colours.
 
 ## Installation
 
@@ -63,7 +63,9 @@ With lazy.nvim:
   "tnowad/nvim-mono-colors",
   lazy = false,
   priority = 1000,
-  config = function()
+  opts = {},
+  config = function(_, opts)
+    require("mono-colors").setup(opts)
     vim.cmd.colorscheme("mono-colors")
   end,
 }
@@ -78,7 +80,7 @@ require("mono-colors").setup({
   transparent = false,
   tint = false,    -- "amber", "green", "ice", "rose", "violet", or a hue from 0 to 360
   signals = false, -- colour diffs and diagnostics
-  italics = {      -- or true / false for all of them
+  italics = {      -- or true / false for all code styles
     comments = true,
     keywords = false,
     functions = false,

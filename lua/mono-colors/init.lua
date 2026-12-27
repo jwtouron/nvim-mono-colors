@@ -15,6 +15,17 @@ local modules = {
 	"integrations.telescope",
 }
 
+-- The group Neovim links a group to, if any
+local function link_of(name)
+	if vim.api.nvim_get_hl then
+		return vim.api.nvim_get_hl(0, { name = name }).link
+	end
+	-- 0.8
+	if vim.fn.hlexists(name) == 1 then
+		return vim.api.nvim_exec("highlight " .. name, true):match("links to (%S+)")
+	end
+end
+
 -- The style a group ends up with. Groups the theme leaves alone still inherit:
 -- captures from their parent (@keyword.return -> @keyword), others from Neovim's links.
 local function resolve(groups, name)
@@ -27,7 +38,7 @@ local function resolve(groups, name)
 		elseif name:sub(1, 1) == "@" then
 			name = name:match("^(.+)%.[^.]+$")
 		else
-			name = vim.api.nvim_get_hl(0, { name = name }).link
+			name = link_of(name)
 		end
 	end
 	return {}
@@ -70,7 +81,15 @@ local function set_groups(p, overrides)
 		groups = vim.tbl_extend("error", groups, require("mono-colors." .. name)(p, config))
 	end
 
-	local cterm = vim.defaulttable(color.to_cterm)
+	-- Not vim.defaulttable, which passes no key before 0.9
+	local cterm = setmetatable({}, {
+		__index = function(cache, hex)
+			-- nil for "NONE", so do not read it back through this function
+			local index = color.to_cterm(hex)
+			rawset(cache, hex, index)
+			return index
+		end,
+	})
 	-- 256 colours have too few dark hues to tell layers apart, but plenty of greys
 	for _, name in ipairs(palette.layers) do
 		cterm[p[name]] = color.to_cterm(color.grey(p[name]))
@@ -113,8 +132,8 @@ function theme.setup(values)
 end
 
 function theme.colorscheme()
-	if vim.fn.has("nvim-0.11") == 0 then
-		vim.notify("Neovim 0.11+ is required for mono-colors colorscheme", vim.log.levels.ERROR, { title = "mono-colors" })
+	if vim.fn.has("nvim-0.8") == 0 then
+		vim.notify("Neovim 0.8+ is required for mono-colors colorscheme", vim.log.levels.ERROR, { title = "mono-colors" })
 		return
 	end
 

@@ -1,12 +1,15 @@
 return function(p)
+	-- Since 0.13 a border without a background takes its window's
+	local border_bg = vim.fn.has("nvim-0.13") == 0 and p.panel or nil
+
 	return {
 		Normal = { fg = p.body, bg = p.base },
-		NormalNC = { link = "Normal" },
+		-- Empty, so that unfocused floats keep their own background
+		NormalNC = {},
 		NormalFloat = { fg = p.body, bg = p.panel },
-		-- Since 0.13 a border without a background takes its window's
-		FloatBorder = { fg = p.border, bg = vim.fn.has("nvim-0.13") == 0 and p.panel or nil },
-		FloatTitle = { fg = p.strong, bold = true },
-		FloatFooter = { fg = p.quiet },
+		FloatBorder = { fg = p.border, bg = border_bg },
+		FloatTitle = { fg = p.strong, bg = border_bg, bold = true },
+		FloatFooter = { fg = p.quiet, bg = border_bg },
 		FloatShadow = { bg = p.match, blend = 80 },
 		FloatShadowThrough = { bg = p.match, blend = 100 },
 
@@ -29,6 +32,8 @@ return function(p)
 		FoldColumn = { fg = p.faint, bg = p.base },
 		Folded = { fg = p.quiet, bg = p.line },
 		WinSeparator = { fg = p.border },
+		-- The name before 0.10, still used by some plugins
+		VertSplit = { link = "WinSeparator" },
 
 		EndOfBuffer = { fg = p.guide },
 		NonText = { fg = p.border },

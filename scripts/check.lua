@@ -1,5 +1,6 @@
 -- Checks the rules in palette.lua for every tint. Run from the repository root:
 --   nvim --clean -l scripts/check.lua
+-- Needs Neovim 0.9 or newer.
 vim.opt.rtp:prepend(vim.fn.getcwd())
 local color = require("mono-colors.color")
 local palette = require("mono-colors.palette")
@@ -113,7 +114,10 @@ vim.opt.rtp:append(vim.fn.getcwd() .. "/after")
 vim.opt.rtp:append(vim.fn.stdpath("data") .. "/site")
 local skipped = {}
 for language in vim.fs.dir("after/queries") do
-	if vim.treesitter.language.add(language) then
+	-- Before 0.11 a missing parser raises and success returns nothing
+	local has_parser = #vim.api.nvim_get_runtime_file("parser/" .. language .. ".*", false) > 0
+	local ok_add, added = pcall(vim.treesitter.language.add or vim.treesitter.require_language, language)
+	if has_parser and ok_add and added ~= false then
 		local file = ("after/queries/%s/highlights.scm"):format(language)
 		local ok, message = pcall(vim.treesitter.query.parse, language, table.concat(vim.fn.readfile(file), "\n"))
 		check(ok, ("%s: %s"):format(file, message))

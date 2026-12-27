@@ -2,7 +2,7 @@
 return function(p, config)
 	local italics = config.italics
 
-	return {
+	local groups = {
 		["@comment"] = { link = "Comment" },
 		["@comment.error"] = { link = "Todo" },
 		["@comment.warning"] = { link = "Todo" },
@@ -96,4 +96,39 @@ return function(p, config)
 		["@label.vimdoc"] = { link = "Definition" }, -- help tags
 		["@markup.link.vimdoc"] = { fg = p.support, underline = true },
 	}
+
+	-- Capture names used by the queries of Neovim 0.9 and older
+	if vim.fn.has("nvim-0.10") == 0 then
+		for capture, group in pairs({
+			["@field"] = "Property",
+			["@namespace"] = "@module",
+			["@namespace.builtin"] = "@module",
+			["@parameter"] = "@variable",
+			["@type.qualifier"] = "@keyword",
+			["@string.regex"] = "SpecialChar",
+			["@constant.macro"] = "Constant",
+			["@symbol"] = "Constant",
+			["@text.literal"] = "@markup.raw",
+			["@text.reference"] = "@markup.link.vimdoc",
+			["@text.uri"] = "@markup.link.url",
+			["@text.title"] = "@markup.heading",
+			["@text.title.1"] = "@markup.heading.1",
+			["@text.title.2"] = "@markup.heading.2",
+			["@text.title.3"] = "@markup.heading.3",
+			["@label.help"] = "Definition",
+			["@text.strong"] = "@markup.strong",
+			["@text.emphasis"] = "@markup.italic",
+			["@text.strike"] = "@markup.strikethrough",
+			["@text.quote"] = "@markup.quote",
+			["@text.note"] = "Todo",
+			["@text.warning"] = "Todo",
+			["@text.danger"] = "Todo",
+			["@text.diff.add"] = "diffAdded",
+			["@text.diff.delete"] = "diffRemoved",
+		}) do
+			groups[capture] = { link = group }
+		end
+	end
+
+	return groups
 end
