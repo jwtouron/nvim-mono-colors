@@ -11,6 +11,7 @@ local modules = {
 	"integrations.cmp",
 	"integrations.gitsigns",
 	"integrations.mini",
+	"integrations.snacks",
 	"integrations.telescope",
 }
 
@@ -112,8 +113,8 @@ function theme.setup(values)
 end
 
 function theme.colorscheme()
-	if vim.fn.has("nvim-0.13") == 0 then
-		vim.notify("Neovim 0.13+ is required for mono-colors colorscheme", vim.log.levels.ERROR, { title = "mono-colors" })
+	if vim.fn.has("nvim-0.11") == 0 then
+		vim.notify("Neovim 0.11+ is required for mono-colors colorscheme", vim.log.levels.ERROR, { title = "mono-colors" })
 		return
 	end
 

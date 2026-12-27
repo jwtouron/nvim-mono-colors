@@ -1,8 +1,17 @@
 # mono-colors
 
-A one-colour Neovim theme on pure black. Every tone follows a rule and has one job.
+Monochrome Neovim theme with measured contrast: five text levels, from 21:1 down to
+4.5:1, on pure black. Every tone follows a rule and has one job.
 
-![Preview](assets/preview.png)
+![Lua code in mono-colors](assets/hero.png)
+
+One hue if you want it (`tint`), with the same contrast:
+
+![Tints](assets/tints.png)
+
+Colour for diffs and diagnostics if you need it (`signals`):
+
+![Grey and signal colours compared](assets/preview.png)
 
 ## How it works
 
@@ -36,11 +45,11 @@ nvim --clean -l scripts/check.lua
 
 ## Requirements
 
-Neovim 0.13 or newer. Truecolor is recommended; 256-colour terminals get the nearest greys.
+Neovim 0.11 or newer. Truecolor is recommended; 256-colour terminals get the nearest greys.
 
 ## Installation
 
-With the built-in plugin manager:
+With the built-in plugin manager (Neovim 0.12 or newer):
 
 ```lua
 vim.pack.add({ "https://github.com/tnowad/nvim-mono-colors" })
@@ -80,9 +89,7 @@ require("mono-colors").setup({
 })
 ```
 
-`tint` gives the whole theme one hue. Contrast stays the same:
-
-![Tints](assets/tints.png)
+`tint` gives the whole theme one hue. Contrast stays the same.
 
 `signals` adds colour only where brightness explains poorly: added, changed and removed
 lines, and diagnostics. With both on, backgrounds stay grey so that a coloured line always
@@ -103,7 +110,7 @@ end
 
 ## Plugins
 
-Includes styles for nvim-cmp, blink.cmp, gitsigns, mini.nvim, Telescope and lualine
+Includes styles for nvim-cmp, blink.cmp, gitsigns, mini.nvim, snacks.nvim, Telescope and lualine
 (`theme = "mono-colors"`). Plugins that link to the standard groups work without extra setup.
 
 ## Credits

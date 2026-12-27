@@ -3,8 +3,8 @@ return function(p)
 		Normal = { fg = p.body, bg = p.base },
 		NormalNC = { link = "Normal" },
 		NormalFloat = { fg = p.body, bg = p.panel },
-		-- No background: borders combine with their own window's since 0.13
-		FloatBorder = { fg = p.border },
+		-- Since 0.13 a border without a background takes its window's
+		FloatBorder = { fg = p.border, bg = vim.fn.has("nvim-0.13") == 0 and p.panel or nil },
 		FloatTitle = { fg = p.strong, bold = true },
 		FloatFooter = { fg = p.quiet },
 		FloatShadow = { bg = p.match, blend = 80 },
