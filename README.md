@@ -73,6 +73,19 @@ nvim --clean -l scripts/check.lua
 
 ## Configuration
 
+Choose a named tint directly, without calling `setup`:
+
+```vim
+:colorscheme mono-colors-amber
+:colorscheme mono-colors-ice
+:colorscheme mono-colors-rose
+:colorscheme mono-colors-green
+:colorscheme mono-colors-violet
+```
+
+These variants select their tint and reset other options to the defaults. For custom
+options, use `setup` with the base `mono-colors` colorscheme as shown below.
+
 Call `setup` before setting the colorscheme. These are the defaults:
 
 ```lua
